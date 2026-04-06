@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EyeGesture Reels</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="logo">EyeReels</div>
+    <div class="nav-icons">
+        <span>🔔</span>
+        <span>💬</span>
+        <span>👤</span>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-container">
+    <div class="reel-card">
+        <img id="feed" alt="Camera Feed">
+    </div>
+
+    <div class="controls">
+        <button class="btn start" onclick="startCam()">Start</button>
+        <button class="btn stop" onclick="stopCam()">Stop</button>
+    </div>
+
+    <p class="info">👁 Blink → Next Reel &nbsp; | &nbsp; 😲 Eyebrows Up → Previous Reel</p>
+</main>
+
+<script>
+function startCam() {
+    fetch("/start").then(() => {
+        document.getElementById("feed").src = "/video";
+    });
+}
+
+function stopCam() {
+    fetch("/stop").then(() => {
+        document.getElementById("feed").src = "";
+    });
+}
+</script>
+
+</body>
+</html>
